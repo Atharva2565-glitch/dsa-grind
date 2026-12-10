@@ -2,7 +2,9 @@
 
 A daily data-structures & algorithms practice repo: one problem a day, solved cleanly in **C** first (the language of placement tests and lab exams), with **Java mirrors** for core problems so the same pattern is learned twice.
 
-Started: December 2026 · Goal: 100 problems before placements.
+Started: December 2026 · Goal: finish the full **108-problem bank** before placements.
+
+**Progress:** see [`PROGRESS.md`](PROGRESS.md) (auto-generated report) or open [`progress-dashboard.html`](progress-dashboard.html) in a browser for the visual dashboard — overall %, per-topic bars, streak, and a searchable problem list.
 
 ## 🔥 Streak
 
@@ -29,43 +31,33 @@ Started: December 2026 · Goal: 100 problems before placements.
 | 16 | 2026-12-10 | 016 Evaluate Reverse Polish Notation | C | ✅ |
 | 17 |  | _next problem…_ |  | ⬜ |
 
-**Current streak: 16 solved (seed run) — next: 1 problem/day.**
+**Current: 16/108 solved (seed run) — live report in [`PROGRESS.md`](PROGRESS.md), updated automatically by the tracker below.**
 
 ## 📚 Topics
 
 | # | Topic | Problems | Folder |
 |---:|---|---:|---|
-| 1 | Arrays | 5 (`001`–`005`) | [`01-arrays/`](01-arrays/) |
-| 2 | Strings | 3 (`006`–`008`) | [`02-strings/`](02-strings/) |
-| 3 | Searching & Sorting | 2 (`009`–`010`) | [`03-searching-sorting/`](03-searching-sorting/) |
-| 4 | Linked Lists | 2 (`011`–`012`) | [`04-linked-lists/`](04-linked-lists/) |
-| 5 | Recursion & DP | 2 (`013`–`014`) | [`05-recursion-dp/`](05-recursion-dp/) |
-| 6 | Stacks | 2 (`015`–`016`) | [`06-stacks/`](06-stacks/) |
+| 1 | Arrays | 11 | [`01-arrays/`](01-arrays/) |
+| 2 | Strings | 9 | [`02-strings/`](02-strings/) |
+| 3 | Searching & Sorting | 12 | [`03-searching-sorting/`](03-searching-sorting/) |
+| 4 | Linked Lists | 10 | [`04-linked-lists/`](04-linked-lists/) |
+| 5 | Recursion & DP | 2 | [`05-recursion-dp/`](05-recursion-dp/) |
+| 6 | Stacks | 2 | [`06-stacks/`](06-stacks/) |
+| 7 | Hashing | 10 | [`07-hashing/`](07-hashing/) |
+| 8 | Two Pointers & Sliding Window | 10 | [`08-two-pointers-and-sliding-window/`](08-two-pointers-and-sliding-window/) |
+| 9 | Trees | 12 | [`09-trees/`](09-trees/) |
+| 10 | Graphs | 8 | [`10-graphs/`](10-graphs/) |
+| 11 | Greedy | 6 | [`11-greedy/`](11-greedy/) |
+| 12 | Backtracking | 6 | [`12-backtracking/`](12-backtracking/) |
+| 13 | Heaps | 4 | [`13-heaps/`](13-heaps/) |
+| 14 | Advanced DP | 6 | [`14-advanced-dp/`](14-advanced-dp/) |
+| | **Total** | **108** | |
 
-Planned next: Hashing · Two Pointers · Trees (BFS/DFS) · Graphs · Greedy · Backtracking · Sliding Window · Heaps.
+Problems `001`–`016` ship fully solved. Problems `017`–`108` are practice questions with a full statement, sample input/output, pattern hint and a `TODO` stub — solve them one by one and mark them done with the tracker (below).
 
 ## 🧩 Problem list
 
-| # | Problem | Difficulty | Key idea |
-|---:|---|---|---|
-| 001 | Two Sum | Easy | Brute force → hash-map upgrade |
-| 002 | Maximum Subarray | Medium | Kadane's algorithm |
-| 003 | Move Zeroes | Easy | Two pointers, in place |
-| 004 | Majority Element | Easy | Boyer–Moore voting + verify |
-| 005 | Best Time to Buy and Sell Stock | Easy | Track minimum, scan once |
-| 006 | Valid Anagram | Easy | Frequency counting |
-| 007 | Reverse String | Easy | Swap from both ends |
-| 008 | First Unique Character | Easy | Frequency map, then scan |
-| 009 | Binary Search | Easy | Halve the search space |
-| 010 | Search Insert Position | Easy | Lower-bound binary search |
-| 011 | Reverse Linked List | Easy | Three-pointer reversal |
-| 012 | Linked List Cycle | Easy | Floyd's tortoise & hare |
-| 013 | Fibonacci Number | Easy | Iterative DP, O(1) space |
-| 014 | Climbing Stairs | Easy | DP: ways(n) = ways(n−1) + ways(n−2) |
-| 015 | Valid Parentheses | Easy | Stack matching |
-| 016 | Evaluate Reverse Polish Notation | Medium | Stack evaluation |
-
-Every file starts with a comment block: problem, key idea, complexity and a sample input/output.
+The full list of all 108 problems — with difficulty, topic and ✅/⬜ status — lives in the auto-generated **[`PROGRESS.md`](PROGRESS.md)** report. Problems `001`–`016` (Two Sum, Kadane's Maximum Subarray, Binary Search, Reverse Linked List, Valid Parentheses, RPN…) ship solved with Java mirrors for the core ones; every file starts with a comment block giving the statement, the pattern/key idea, complexity and a sample input/output.
 
 ## ▶️ How to run
 
@@ -90,16 +82,40 @@ All programs read from stdin with prompts, validate input, and print a labelled 
 printf "5\n1 2 3 4 5\n9\n" | ./two-sum
 ```
 
-## ➕ Adding tomorrow's problem
+## ✅ Progress tracker — mark problems done automatically
 
-1. Pick a problem (LeetCode/GFG/class sheet) and give it the next number.
-2. Copy [`_template.c`](_template.c) into the right topic folder, rename it `017-problem-name.c`.
-3. Fill the header comment (idea + complexity + sample).
-4. Solve, compile, run the sample, tick the streak table above, commit.
+Solve a problem, remove its `TODO:` marker, then run one command and the
+tracker saves it as done (with today's date), and regenerates
+[`PROGRESS.md`](PROGRESS.md) + [`progress-dashboard.html`](progress-dashboard.html):
+
+```bash
+python progress.py done 017            # mark solved (verifies TODO gone + compiles)
+python progress.py                     # status: % overall, topic bars, streak, next up
+python progress.py list --pending      # what's left
+python progress.py report              # regenerate the report + dashboard only
+python progress.py undone 017          # mark pending again
+```
+
+The tracker (`progress.py`, stdlib-only, no dependencies):
+
+- refuses to mark a file done while it still contains a `TODO:` marker,
+  and re-compiles it with gcc first (skip checks with `--force`)
+- stores completions + dates in [`progress.json`](progress.json)
+- computes the **current streak** and active days from those dates
+- regenerates **`PROGRESS.md`** — overall bar, per-topic bars, and every
+  problem with ✅ Done (date) / ⬜ Pending — plus a self-contained
+  **`progress-dashboard.html`** you can open in any browser (no server
+  needed) with search and topic/status filters
+
+## ➕ Adding a new problem beyond the bank
+
+1. Pick a problem (LeetCode/GFG/class sheet) and give it the next number (`109`, …).
+2. Copy [`_template.c`](_template.c) into the right topic folder, rename it `109-problem-name.c`, fill the header comment (idea + complexity + sample).
+3. Solve it, remove the `TODO:` marker, run `python progress.py done 109`, commit.
 
 ```bash
 git add .
-git commit -m "Day 17: solve 017 <problem name>"
+git commit -m "Solve 017: <problem name>"
 git push
 ```
 

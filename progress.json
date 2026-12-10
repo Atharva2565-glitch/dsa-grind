@@ -1,0 +1,68 @@
+{
+  "solved": {
+    "001": {
+      "date": "2026-12-10",
+      "file": "01-arrays/001-two-sum.c"
+    },
+    "002": {
+      "date": "2026-12-10",
+      "file": "01-arrays/002-maximum-subarray.c"
+    },
+    "003": {
+      "date": "2026-12-10",
+      "file": "01-arrays/003-move-zeroes.c"
+    },
+    "004": {
+      "date": "2026-12-10",
+      "file": "01-arrays/004-majority-element.c"
+    },
+    "005": {
+      "date": "2026-12-10",
+      "file": "01-arrays/005-best-time-buy-sell-stock.c"
+    },
+    "006": {
+      "date": "2026-12-10",
+      "file": "02-strings/006-valid-anagram.c"
+    },
+    "007": {
+      "date": "2026-12-10",
+      "file": "02-strings/007-reverse-string.c"
+    },
+    "008": {
+      "date": "2026-12-10",
+      "file": "02-strings/008-first-unique-character.c"
+    },
+    "009": {
+      "date": "2026-12-10",
+      "file": "03-searching-sorting/009-binary-search.c"
+    },
+    "010": {
+      "date": "2026-12-10",
+      "file": "03-searching-sorting/010-search-insert-position.c"
+    },
+    "011": {
+      "date": "2026-12-10",
+      "file": "04-linked-lists/011-reverse-linked-list.c"
+    },
+    "012": {
+      "date": "2026-12-10",
+      "file": "04-linked-lists/012-linked-list-cycle.c"
+    },
+    "013": {
+      "date": "2026-12-10",
+      "file": "05-recursion-dp/013-fibonacci.c"
+    },
+    "014": {
+      "date": "2026-12-10",
+      "file": "05-recursion-dp/014-climbing-stairs.c"
+    },
+    "015": {
+      "date": "2026-12-10",
+      "file": "06-stacks/015-valid-parentheses.c"
+    },
+    "016": {
+      "date": "2026-12-10",
+      "file": "06-stacks/016-evaluate-reverse-polish-notation.c"
+    }
+  }
+}
