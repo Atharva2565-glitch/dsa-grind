@@ -1,0 +1,8 @@
+# Build artifacts — never commit compiled binaries
+*.exe
+*.class
+*.o
+*.out
+two-sum
+bin/
+obj/
