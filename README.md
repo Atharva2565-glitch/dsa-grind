@@ -82,7 +82,7 @@ The [live dashboard](https://atharva2565-glitch.github.io/dsa-grind/progress-das
 - **🧠 Pattern Quiz** — "Which pattern solves #030?" with 4 options; your score/streak/best are saved in your browser (the skill interviews actually test)
 - **⏱ Focus timer** — 25-minute sessions with start/pause/reset while you grind
 - **🔥 Submission calendar** — last 49 days heatmap (hover a square for its date and solve count, LeetCode-style)
-- **🎬 Algorithm visualizers** — step through or auto-play animated walkthroughs of Binary Search (#009), Two Sum II (#039), Kadane's Maximum Subarray (#002) and the Sliding Window longest-substring (#044), with Prev/Next/Reset controls and a plain-English message per step
+- **🎬 Algorithm visualizers** — step through or auto-play 9 animated walkthroughs (Binary Search #009, Two Sum II #039, Kadane #002, Sliding Window #044, Dutch Flag #050, Trapping Rain Water #042, Merge Intervals #021, Reverse Linked List #011, BST Inorder #067) with Prev/Next/Reset controls and a plain-English message per step
 
 ## ▶️ How to run
 

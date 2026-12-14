@@ -506,7 +506,7 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   .hcell.l1 { background:#134e2e; } .hcell.l2 { background:#166534; }
   .hcell.l3 { background:#22c55e; } .hcell.l4 { background:#86efac; }
   .vizboxes { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0; }
-  .vizbox { width:54px; text-align:center; }
+  .vizbox { min-width:54px; text-align:center; }
   .vizval { height:52px; display:flex; align-items:center; justify-content:center; background:#1d1d1d; border:2px solid #3a332c; border-radius:10px; font-size:1.15rem; font-weight:bold; color:#e8e4de; }
   .vizidx { color:#8f8a81; font-size:.75rem; margin-top:4px; font-family:Consolas,monospace; }
   .vizbox.lo .vizval { border-color:#38bdf8; }
@@ -516,6 +516,8 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   .vizbox.edge .vizval { border-color:#38bdf8; }
   .vizbox.done .vizval { opacity:.4; }
   .vizbox.best .vizval, .vizbox.found .vizval { background:#14532d; border-color:#22c55e; color:#bbf7d0; }
+  .vizbox.zone0 .vizval { background:#0c2d48; border-color:#38bdf8; color:#bae6fd; }
+  .vizbox.zone2 .vizval { background:#2e1065; border-color:#a78bfa; color:#ddd6fe; }
   #vizMsg { min-height:44px; color:#e8e4de; }
   #vizCounter { color:#8f8a81; font-family:Consolas,monospace; font-size:.85rem; }
   @media (prefers-reduced-motion: reduce) { .barfill { transition:none; } }
@@ -581,6 +583,11 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
         <option value="twosum">Two Sum II (two pointers) · #039</option>
         <option value="kadane">Maximum Subarray · #002</option>
         <option value="sliding">Longest Substring Without Repeating · #044</option>
+        <option value="dutch">Sort Colors (Dutch Flag) · #050</option>
+        <option value="rain">Trapping Rain Water · #042</option>
+        <option value="merge">Merge Intervals · #021</option>
+        <option value="reverse">Reverse Linked List · #011</option>
+        <option value="bst">BST Inorder Traversal · #067</option>
       </select>
       <button class="abtn" id="vizPlay" type="button">▶ Play</button>
       <button class="abtn ghost" id="vizPrev" type="button">◀ Prev</button>
@@ -835,18 +842,127 @@ function buildSlidingSteps() {
   steps.push({marks: fm, msg: 'Longest substring without repeating characters has length ' + bestLen + ' ("' + s.slice(bestL, bestL + bestLen) + '").'});
   return steps;
 }
+function buildDutchSteps() {
+  let a = [2, 0, 2, 1, 1, 0];
+  let lo = 0, i = 0, hi = a.length - 1;
+  const steps = [];
+  function marksNow() {
+    const m = {};
+    for (let j = 0; j < lo; j++) m[j] = "zone0";
+    for (let j = hi + 1; j < a.length; j++) m[j] = "zone2";
+    m[lo] = "lo";
+    if (i !== lo) m[i] = "cur";
+    m[hi] = (hi === i) ? "hi cur" : "hi";
+    return m;
+  }
+  steps.push({values: [...a], marks: marksNow(), msg: "Three zones: [0 .. lo) all 0s · [lo .. hi] unknown · (hi .. end] all 2s. i scans the unknown part."});
+  while (i <= hi) {
+    if (a[i] === 0) {
+      steps.push({values: [...a], marks: marksNow(), msg: "a[" + i + "] = 0 — swap it into the blue zone at lo = " + lo + ", then lo++ and i++."});
+      const t = a[lo]; a[lo] = a[i]; a[i] = t;
+      lo++; i++;
+    } else if (a[i] === 2) {
+      steps.push({values: [...a], marks: marksNow(), msg: "a[" + i + "] = 2 — swap it into the purple zone at hi = " + hi + ", then hi--. Do NOT advance i: the swapped-in value is unexamined."});
+      const t = a[hi]; a[hi] = a[i]; a[i] = t;
+      hi--;
+    } else {
+      steps.push({values: [...a], marks: marksNow(), msg: "a[" + i + "] = 1 — already in the middle zone. Just advance i."});
+      i++;
+    }
+  }
+  const fm = {};
+  for (let j = 0; j < a.length; j++) fm[j] = a[j] === 0 ? "zone0" : (a[j] === 2 ? "zone2" : "done");
+  steps.push({values: [...a], marks: fm, msg: "Sorted in one pass: 0 0 1 1 2 2 — every element examined at most a constant number of times."});
+  return steps;
+}
+function buildRainSteps() {
+  const a = [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1];
+  const steps = [{marks: {0: "lo", 11: "hi"}, msg: "lmax/rmax are the tallest walls seen from each side. The shorter side's water level is already decided — litres trapped there are final."}];
+  let l = 0, r = a.length - 1, lmax = 0, rmax = 0, water = 0;
+  while (l < r) {
+    const m = {};
+    for (let j = 0; j < l; j++) m[j] = "done";
+    for (let j = r + 1; j < a.length; j++) m[j] = "done";
+    if (a[l] < a[r]) {
+      lmax = Math.max(lmax, a[l]);
+      const add = Math.max(0, lmax - a[l]);
+      water += add;
+      m[l] = "cur"; m[r] = "hi";
+      steps.push({marks: m, msg: "a[" + l + "] = " + a[l] + " < a[" + r + "] = " + a[r] + ": left max = " + lmax + ", traps " + add + " here (total " + water + "). l++."});
+      l++;
+    } else {
+      rmax = Math.max(rmax, a[r]);
+      const add = Math.max(0, rmax - a[r]);
+      water += add;
+      m[r] = "cur"; m[l] = "lo";
+      steps.push({marks: m, msg: "a[" + r + "] = " + a[r] + " <= a[" + l + "] = " + a[l] + ": right max = " + rmax + ", traps " + add + " here (total " + water + "). r--."});
+      r--;
+    }
+  }
+  const pref = [], suff = [];
+  let run = 0;
+  for (let j = 0; j < a.length; j++) { run = Math.max(run, a[j]); pref.push(run); }
+  run = 0;
+  for (let j = a.length - 1; j >= 0; j--) { run = Math.max(run, a[j]); suff[j] = run; }
+  const fm = {};
+  for (let j = 0; j < a.length; j++) fm[j] = (Math.min(pref[j], suff[j]) - a[j] > 0) ? "cur" : "done";
+  steps.push({marks: fm, msg: "Total trapped rain water = " + water + ". Amber bars hold water: level = min(left max, right max) - height."});
+  return steps;
+}
+function buildMergeSteps() {
+  return [
+    {marks: {0: "cur"}, msg: "Sorted by start already. Sweep once: cur = [1,3]. Amber = the interval currently being built."},
+    {marks: {0: "cur", 1: "cur"}, msg: "[2,6] overlaps cur (2 <= 3) — merge: cur becomes [1,6]. Index 1 is swallowed."},
+    {marks: {0: "best", 1: "done", 2: "cur"}, msg: "[8,10] starts after 6 — no overlap. Emit [1,6] (green), start a new cur = [8,10]."},
+    {marks: {0: "best", 1: "done", 2: "best", 3: "cur"}, msg: "[15,18] starts after 10 — emit [8,10] (green), cur = [15,18]."},
+    {marks: {0: "best", 1: "done", 2: "best", 3: "best"}, msg: "Flush the last interval. Merged result: [1,6] [8,10] [15,18]."}
+  ];
+}
+function buildReverseSteps() {
+  const a = [1, 2, 3, 4, 5];
+  const steps = [{marks: {0: "cur"}, msg: "prev = null, curr = head (1). Each step: save next, flip curr's link to prev, then advance both."}];
+  for (let idx = 0; idx < a.length; idx++) {
+    const m = {};
+    for (let j = 0; j < idx; j++) m[j] = "best";
+    m[idx] = "cur";
+    if (idx + 1 < a.length) m[idx + 1] = "lo";
+    const prevVal = idx === 0 ? "null" : String(a[idx - 1]);
+    steps.push({marks: m, msg: "curr = " + a[idx] + ": flip its link to point back to " + prevVal + ", then move curr to " + (idx + 1 < a.length ? a[idx + 1] : "null") + "."});
+  }
+  const fm = {};
+  for (let j = 0; j < a.length; j++) fm[j] = "best";
+  steps.push({marks: fm, msg: "Done. The new head is the last box: 5 -> 4 -> 3 -> 2 -> 1, in O(n) time and O(1) space."});
+  return steps;
+}
+function buildBstSteps() {
+  return [
+    {marks: {}, msg: "Tree: root 1, left child 2 (children 4, 5), right child 3. Inorder = left subtree, root, right subtree. Boxes are in visit order."},
+    {marks: {0: "cur"}, msg: "Go left, left: 1 → 2 → 4. Node 4 has no left child — visit 4."},
+    {marks: {0: "done", 1: "cur"}, msg: "Back at 2: its left subtree is done — visit 2, then explore its right subtree."},
+    {marks: {0: "done", 1: "done", 2: "cur"}, msg: "Node 5 is a leaf — visit 5. The whole left subtree of the root is finished."},
+    {marks: {0: "done", 1: "done", 2: "done", 3: "cur"}, msg: "Both subtrees of the root are accounted for — visit the root, 1."},
+    {marks: {0: "done", 1: "done", 2: "done", 3: "done", 4: "cur"}, msg: "Right subtree: node 3 is a leaf — visit 3."},
+    {marks: {0: "best", 1: "best", 2: "best", 3: "best", 4: "best"}, msg: "Inorder traversal: 4 2 5 1 3 — on a BST this visit order is exactly sorted order."}
+  ];
+}
 const VIZ = {
   binary: {values: [1, 3, 5, 7, 9, 11, 13, 15], desc: "Problem #009 Binary Search: the array is sorted, so each check discards half of what remains. Amber = the middle element being compared.", build: buildBinarySteps},
   twosum: {values: [2, 7, 11, 15], desc: "Problem #039 Two Sum II: on a sorted array, the sum of the two ends tells you exactly which pointer to move — no nested loops needed.", build: buildTwoSumSteps},
   kadane: {values: [-2, 1, -3, 4, -1, 2, 1, -5, 4], desc: "Problem #002 Maximum Subarray (Kadane): keep a running sum, restart it whenever it goes negative, and remember the best stretch seen.", build: buildKadaneSteps},
-  sliding: {values: "abcabcbb".split(""), desc: "Problem #044 Longest Substring Without Repeating Characters: the orange window is the current repeat-free stretch; it shrinks from the left only when a duplicate shows up.", build: buildSlidingSteps}
+  sliding: {values: "abcabcbb".split(""), desc: "Problem #044 Longest Substring Without Repeating Characters: the orange window is the current repeat-free stretch; it shrinks from the left only when a duplicate shows up.", build: buildSlidingSteps},
+  dutch: {values: [2, 0, 2, 1, 1, 0], desc: "Problem #050 Sort Colors (Dutch National Flag): blue zone (0s) grows from the left, purple zone (2s) from the right, i scans the unknown middle — values swap live.", build: buildDutchSteps},
+  rain: {values: [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1], desc: "Problem #042 Trapping Rain Water: lmax/rmax track the tallest walls from each side; the shorter side decides its own water level on the spot. Amber at the end = bars holding water.", build: buildRainSteps},
+  merge: {values: ["[1,3]", "[2,6]", "[8,10]", "[15,18]"], desc: "Problem #021 Merge Intervals: sorted by start, one sweep — an overlap extends the current interval (amber), a gap emits it (green) and starts a new one.", build: buildMergeSteps},
+  reverse: {values: [1, 2, 3, 4, 5], desc: "Problem #011 Reverse Linked List: prev/curr walk the list flipping each link. Green = already reversed, amber = curr, blue = next. The last box becomes the new head.", build: buildReverseSteps},
+  bst: {values: [4, 2, 5, 1, 3], desc: "Problem #067 Binary Tree Inorder Traversal on the tree 1(2(4,5),3): left subtree, root, right subtree. Boxes are shown in visit order (blue = the node being visited).", build: buildBstSteps}
 };
 let vizId = "binary", vizSteps = [], vizIdx = 0, vizTimer = null;
 function vizStop() { if (vizTimer) { clearInterval(vizTimer); vizTimer = null; } $("vizPlay").textContent = "▶ Play"; }
 function vizRender() {
   const v = VIZ[vizId], step = vizSteps[vizIdx] || {marks: {}, msg: ""};
+  const vals = step.values || v.values;
   let html = "";
-  v.values.forEach((val, i) => {
+  vals.forEach((val, i) => {
     const cls = (step.marks && step.marks[i]) ? step.marks[i] : "";
     html += '<div class="vizbox ' + cls + '"><div class="vizval">' + val + '</div><div class="vizidx">' + i + '</div></div>';
   });
