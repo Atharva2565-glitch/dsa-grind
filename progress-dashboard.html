@@ -59,6 +59,19 @@
   .hcell { width:14px; height:14px; border-radius:3px; background:#26241f; }
   .hcell.l1 { background:#134e2e; } .hcell.l2 { background:#166534; }
   .hcell.l3 { background:#22c55e; } .hcell.l4 { background:#86efac; }
+  .vizboxes { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0; }
+  .vizbox { width:54px; text-align:center; }
+  .vizval { height:52px; display:flex; align-items:center; justify-content:center; background:#1d1d1d; border:2px solid #3a332c; border-radius:10px; font-size:1.15rem; font-weight:bold; color:#e8e4de; }
+  .vizidx { color:#8f8a81; font-size:.75rem; margin-top:4px; font-family:Consolas,monospace; }
+  .vizbox.lo .vizval { border-color:#38bdf8; }
+  .vizbox.hi .vizval { border-color:#a78bfa; }
+  .vizbox.mid .vizval, .vizbox.cur .vizval { background:#713f12; border-color:#f59e0b; color:#fde68a; }
+  .vizbox.win .vizval { border-color:#f04b22; background:#3b1d12; }
+  .vizbox.edge .vizval { border-color:#38bdf8; }
+  .vizbox.done .vizval { opacity:.4; }
+  .vizbox.best .vizval, .vizbox.found .vizval { background:#14532d; border-color:#22c55e; color:#bbf7d0; }
+  #vizMsg { min-height:44px; color:#e8e4de; }
+  #vizCounter { color:#8f8a81; font-family:Consolas,monospace; font-size:.85rem; }
   @media (prefers-reduced-motion: reduce) { .barfill { transition:none; } }
 </style>
 </head>
@@ -113,6 +126,26 @@
       <div class="heat" id="heatmap"></div>
       <p id="heatCaption"></p>
     </div>
+  </div>
+  <h2>🎬 Algorithm Visualizers</h2>
+  <div class="acard">
+    <div class="timer-row" style="align-items:center">
+      <select id="vizSelect" aria-label="Choose a visualizer">
+        <option value="binary">Binary Search · #009</option>
+        <option value="twosum">Two Sum II (two pointers) · #039</option>
+        <option value="kadane">Maximum Subarray · #002</option>
+        <option value="sliding">Longest Substring Without Repeating · #044</option>
+      </select>
+      <button class="abtn" id="vizPlay" type="button">▶ Play</button>
+      <button class="abtn ghost" id="vizPrev" type="button">◀ Prev</button>
+      <button class="abtn ghost" id="vizNext" type="button">Next ▶</button>
+      <button class="abtn ghost" id="vizReset" type="button">Reset</button>
+    </div>
+    <p id="vizDesc"></p>
+    <div class="vizboxes" id="vizBoxes"></div>
+    <p id="vizMsg"></p>
+    <p id="vizCounter"></p>
+    <p>Blue border = left bound · purple = right bound · amber = checking now · orange = current window · green = best/found so far.</p>
   </div>
   <h2>By topic</h2>
   <div id="topics"></div>
@@ -271,6 +304,132 @@ $("timerStart").addEventListener("click", () => {
 $("timerPause").addEventListener("click", () => { if (timerInt) { clearInterval(timerInt); timerInt = null; } });
 $("timerReset").addEventListener("click", () => { if (timerInt) { clearInterval(timerInt); timerInt = null; } timerSec = 1500; timerPaint(); });
 timerPaint();
+/* ---------- Algorithm visualizers ---------- */
+function buildBinarySteps() {
+  const a = [1, 3, 5, 7, 9, 11, 13, 15], target = 11;
+  const steps = [{marks: {}, msg: "Target = 11. Invariant: if the target exists, its index is always inside [lo, hi]."}];
+  let lo = 0, hi = a.length - 1;
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    const m = {}; m[lo] = "lo"; m[hi] = "hi"; m[mid] = "mid";
+    if (a[mid] === target) {
+      m[mid] = "found";
+      steps.push({marks: m, msg: "a[" + mid + "] = " + a[mid] + " equals the target. Found at index " + mid + " (1-based position " + (mid + 1) + ")."});
+      break;
+    } else if (a[mid] < target) {
+      steps.push({marks: m, msg: "a[" + mid + "] = " + a[mid] + " < 11 — discard the left half, lo becomes " + (mid + 1) + "."});
+      lo = mid + 1;
+    } else {
+      steps.push({marks: m, msg: "a[" + mid + "] = " + a[mid] + " > 11 — discard the right half, hi becomes " + (mid - 1) + "."});
+      hi = mid - 1;
+    }
+  }
+  return steps;
+}
+function buildTwoSumSteps() {
+  const a = [2, 7, 11, 15], target = 9;
+  const steps = [{marks: {0: "lo", 3: "hi"}, msg: "Sorted array, target = 9. Start with the widest possible pair: indices 0 and 3."}];
+  let lo = 0, hi = a.length - 1;
+  while (lo < hi) {
+    const sum = a[lo] + a[hi];
+    const m = {}; m[lo] = "lo"; m[hi] = "hi";
+    if (sum === target) {
+      m[lo] = "found"; m[hi] = "found";
+      steps.push({marks: m, msg: a[lo] + " + " + a[hi] + " = 9 — target! Indices " + lo + " and " + hi + " (1-based positions " + (lo + 1) + " and " + (hi + 1) + ")."});
+      break;
+    } else if (sum > target) {
+      steps.push({marks: m, msg: a[lo] + " + " + a[hi] + " = " + sum + " > 9 — sum too big, move hi left to " + (hi - 1) + "."});
+      hi--;
+    } else {
+      steps.push({marks: m, msg: a[lo] + " + " + a[hi] + " = " + sum + " < 9 — sum too small, move lo right to " + (lo + 1) + "."});
+      lo++;
+    }
+  }
+  return steps;
+}
+function buildKadaneSteps() {
+  const a = [-2, 1, -3, 4, -1, 2, 1, -5, 4];
+  const steps = [{marks: {}, msg: "cur = best = -infinity. At each element: restart here if cur < 0, else extend the running sum."}];
+  let cur = null, best = -Infinity, bestL = 0, bestR = 0, curL = 0;
+  for (let i = 0; i < a.length; i++) {
+    if (cur === null || cur < 0) { cur = a[i]; curL = i; } else { cur += a[i]; }
+    if (cur > best) { best = cur; bestL = curL; bestR = i; }
+    const m = {};
+    for (let j = 0; j < i; j++) m[j] = "done";
+    for (let j = bestL; j <= bestR; j++) m[j] = "best";
+    m[i] = "cur";
+    steps.push({marks: m, msg: "a[" + i + "] = " + a[i] + " → cur = " + cur + ", best = " + best + " (subarray " + bestL + ".." + bestR + ")."});
+  }
+  const fm = {};
+  for (let j = bestL; j <= bestR; j++) fm[j] = "best";
+  steps.push({marks: fm, msg: "Maximum subarray sum = " + best + " — the elements 4, -1, 2, 1 at indices " + bestL + ".." + bestR + "."});
+  return steps;
+}
+function buildSlidingSteps() {
+  const s = "abcabcbb";
+  const steps = [{marks: {}, msg: "Grow r one character at a time. The window [l, r] always holds distinct characters — shrink l only when a duplicate appears."}];
+  let l = 0, bestLen = 0, bestL = 0;
+  for (let r = 0; r < s.length; r++) {
+    while (s.slice(l, r).includes(s[r])) {
+      const m = {};
+      for (let j = l; j < r; j++) m[j] = "win";
+      m[l] = "win edge";
+      steps.push({marks: m, msg: "'" + s[r] + "' at index " + r + " is already in the window — shrink: l moves " + l + " → " + (l + 1) + "."});
+      l++;
+    }
+    const m = {};
+    for (let j = l; j <= r; j++) m[j] = "win";
+    m[l] = "win edge";
+    const len = r - l + 1;
+    if (len > bestLen) { bestLen = len; bestL = l; }
+    steps.push({marks: m, msg: 'Add "' + s[r] + '" → window "' + s.slice(l, r + 1) + '" (length ' + len + '), best = ' + bestLen + '.'});
+  }
+  const fm = {};
+  for (let j = bestL; j < bestL + bestLen; j++) fm[j] = "best";
+  steps.push({marks: fm, msg: 'Longest substring without repeating characters has length ' + bestLen + ' ("' + s.slice(bestL, bestL + bestLen) + '").'});
+  return steps;
+}
+const VIZ = {
+  binary: {values: [1, 3, 5, 7, 9, 11, 13, 15], desc: "Problem #009 Binary Search: the array is sorted, so each check discards half of what remains. Amber = the middle element being compared.", build: buildBinarySteps},
+  twosum: {values: [2, 7, 11, 15], desc: "Problem #039 Two Sum II: on a sorted array, the sum of the two ends tells you exactly which pointer to move — no nested loops needed.", build: buildTwoSumSteps},
+  kadane: {values: [-2, 1, -3, 4, -1, 2, 1, -5, 4], desc: "Problem #002 Maximum Subarray (Kadane): keep a running sum, restart it whenever it goes negative, and remember the best stretch seen.", build: buildKadaneSteps},
+  sliding: {values: "abcabcbb".split(""), desc: "Problem #044 Longest Substring Without Repeating Characters: the orange window is the current repeat-free stretch; it shrinks from the left only when a duplicate shows up.", build: buildSlidingSteps}
+};
+let vizId = "binary", vizSteps = [], vizIdx = 0, vizTimer = null;
+function vizStop() { if (vizTimer) { clearInterval(vizTimer); vizTimer = null; } $("vizPlay").textContent = "▶ Play"; }
+function vizRender() {
+  const v = VIZ[vizId], step = vizSteps[vizIdx] || {marks: {}, msg: ""};
+  let html = "";
+  v.values.forEach((val, i) => {
+    const cls = (step.marks && step.marks[i]) ? step.marks[i] : "";
+    html += '<div class="vizbox ' + cls + '"><div class="vizval">' + val + '</div><div class="vizidx">' + i + '</div></div>';
+  });
+  $("vizBoxes").innerHTML = html;
+  $("vizMsg").textContent = step.msg;
+  $("vizCounter").textContent = "Step " + (vizIdx + 1) + " / " + vizSteps.length;
+}
+function vizLoad(id) {
+  vizStop();
+  vizId = id;
+  vizSteps = VIZ[id].build();
+  vizIdx = 0;
+  $("vizDesc").textContent = VIZ[id].desc;
+  vizRender();
+}
+$("vizSelect").addEventListener("change", (e) => vizLoad(e.target.value));
+$("vizPlay").addEventListener("click", () => {
+  if (vizTimer) { vizStop(); return; }
+  if (vizIdx >= vizSteps.length - 1) { vizIdx = 0; vizRender(); }
+  $("vizPlay").textContent = "⏸ Pause";
+  vizTimer = setInterval(() => {
+    if (vizIdx < vizSteps.length - 1) { vizIdx++; vizRender(); }
+    if (vizIdx >= vizSteps.length - 1) vizStop();
+  }, 1200);
+});
+$("vizNext").addEventListener("click", () => { vizStop(); if (vizIdx < vizSteps.length - 1) { vizIdx++; vizRender(); } });
+$("vizPrev").addEventListener("click", () => { vizStop(); if (vizIdx > 0) { vizIdx--; vizRender(); } });
+$("vizReset").addEventListener("click", () => { vizStop(); vizIdx = 0; vizRender(); });
+vizLoad("binary");
 /* Submission heatmap: last 49 days */
 (function () {
   const counts = {};
