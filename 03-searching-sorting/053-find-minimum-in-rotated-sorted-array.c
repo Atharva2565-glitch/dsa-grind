@@ -8,15 +8,32 @@
  * 3 4 5 1 2
  * Sample Output:
  * 1
- *
- * Status: TODO — solve this, remove the TODO marker below, then run:
- *   python progress.py done 053
+ * Solved — binary search against the last element, O(log n).
  */
 
 #include <stdio.h>
 
+#define MAX 512
+
 int main(void) {
-    /* TODO: implement the solution here */
-    printf("Not solved yet - see PROGRESS.md\n");
+    int a[MAX], n, i;
+
+    printf("Enter n: ");
+    if (scanf("%d", &n) != 1 || n <= 0 || n > MAX) {
+        printf("Invalid size.\n");
+        return 1;
+    }
+    printf("Enter %d integers: ", n);
+    for (i = 0; i < n; i++) {
+        if (scanf("%d", &a[i]) != 1) { printf("\nInvalid input.\n"); return 1; }
+    }
+
+    int lo = 0, hi = n - 1;
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] > a[hi]) lo = mid + 1;
+        else hi = mid;
+    }
+    printf("%d\n", a[lo]);
     return 0;
 }

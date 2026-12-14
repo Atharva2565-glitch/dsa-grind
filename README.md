@@ -42,9 +42,9 @@ Started: December 2026 · Goal: finish the full **116-problem bank** (108 core +
 | 16 | 2026-12-10 | 016 Evaluate Reverse Polish Notation | C | ✅ |
 | 17 | 2026-12-14 | 017 Product of Array Except Self | C | ✅ |
 
-**2026-12-14 session:** solved `017`–`038` (all remaining Arrays, Strings and Hashing) plus the new Bit Manipulation set `109`–`116` — 30 problems in one day, each compile-checked by the tracker. Arrays, Strings, Hashing and Bit Manipulation are now at 100%.
+**2026-12-14 sessions:** solved `017`–`038` (Arrays, Strings, Hashing), the new Bit Manipulation set `109`–`116`, and `039`–`058` (Two Pointers & Sliding Window, Searching & Sorting) — 50 problems dated 2026-12-14 in total, each compile-checked by the tracker. Arrays, Strings, Hashing, Two Pointers, Searching & Sorting and Bit Manipulation are now at 100%.
 
-**Current: 46/116 solved (40%) — live report in [`PROGRESS.md`](PROGRESS.md), updated automatically by the tracker below.**
+**Current: 66/116 solved (57%) — live report in [`PROGRESS.md`](PROGRESS.md), updated automatically by the tracker below.**
 
 ## 📚 Topics
 
@@ -67,7 +67,7 @@ Started: December 2026 · Goal: finish the full **116-problem bank** (108 core +
 | 15 | Bit Manipulation (bonus) | 8 | [`15-bit-manipulation/`](15-bit-manipulation/) |
 | | **Total** | **116** | |
 
-Problems `001`–`038` and `109`–`116` are solved (dated in [`progress.json`](progress.json)). Problems `039`–`108` are practice questions with a full statement, sample input/output, pattern hint and a `TODO` stub — solve them one by one and mark them done with the tracker (below).
+Problems `001`–`058` and `109`–`116` are solved (dated in [`progress.json`](progress.json)). Problems `059`–`108` are practice questions with a full statement, sample input/output, pattern hint and a `TODO` stub — solve them one by one and mark them done with the tracker (below).
 
 ## 🧩 Problem list
 

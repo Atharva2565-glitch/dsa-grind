@@ -10,15 +10,41 @@
  * 2
  * Sample Output:
  * 6
- *
- * Status: TODO — solve this, remove the TODO marker below, then run:
- *   python progress.py done 045
+ * Solved — sliding window with at most k zeroes inside, O(n).
  */
 
 #include <stdio.h>
 
+#define MAX 512
+
 int main(void) {
-    /* TODO: implement the solution here */
-    printf("Not solved yet - see PROGRESS.md\n");
+    int a[MAX], n, k, i;
+
+    printf("Enter n: ");
+    if (scanf("%d", &n) != 1 || n <= 0 || n > MAX) {
+        printf("Invalid size.\n");
+        return 1;
+    }
+    printf("Enter %d binary values: ", n);
+    for (i = 0; i < n; i++) {
+        if (scanf("%d", &a[i]) != 1) { printf("\nInvalid input.\n"); return 1; }
+    }
+    printf("Enter k: ");
+    if (scanf("%d", &k) != 1 || k < 0) {
+        printf("Invalid k.\n");
+        return 1;
+    }
+
+    int lo = 0, zeroes = 0, best = 0;
+    for (i = 0; i < n; i++) {
+        if (a[i] == 0) zeroes++;
+        while (zeroes > k) {
+            if (a[lo] == 0) zeroes--;
+            lo++;
+        }
+        int len = i - lo + 1;
+        if (len > best) best = len;
+    }
+    printf("%d\n", best);
     return 0;
 }

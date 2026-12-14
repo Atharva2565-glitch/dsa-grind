@@ -12,15 +12,43 @@
  * 3
  * Sample Output:
  * YES
- *
- * Status: TODO — solve this, remove the TODO marker below, then run:
- *   python progress.py done 055
+ * Solved — treat the matrix as one sorted 1D array, binary search it, O(log(m*n)).
  */
 
 #include <stdio.h>
 
+#define MAX 128
+
 int main(void) {
-    /* TODO: implement the solution here */
-    printf("Not solved yet - see PROGRESS.md\n");
+    static int a[MAX][MAX];
+    int rows, cols, i, j, target;
+
+    printf("Enter rows: ");
+    if (scanf("%d", &rows) != 1 || rows <= 0 || rows > MAX) { printf("Invalid rows.\n"); return 1; }
+    printf("Enter cols: ");
+    if (scanf("%d", &cols) != 1 || cols <= 0 || cols > MAX) { printf("Invalid cols.\n"); return 1; }
+    printf("Enter the matrix (%d x %d):\n", rows, cols);
+    for (i = 0; i < rows; i++) {
+        for (j = 0; j < cols; j++) {
+            if (scanf("%d", &a[i][j]) != 1) { printf("Invalid input.\n"); return 1; }
+        }
+    }
+    printf("Enter target: ");
+    if (scanf("%d", &target) != 1) { printf("Invalid target.\n"); return 1; }
+
+    int lo = 0, hi = rows * cols - 1;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        int v = a[mid / cols][mid % cols];
+        if (v == target) {
+            printf("YES\n");
+            return 0;
+        } else if (v < target) {
+            lo = mid + 1;
+        } else {
+            hi = mid - 1;
+        }
+    }
+    printf("NO\n");
     return 0;
 }

@@ -152,6 +152,86 @@
       "date": "2026-12-14",
       "file": "07-hashing/038-valid-sudoku.c"
     },
+    "039": {
+      "date": "2026-12-14",
+      "file": "08-two-pointers-and-sliding-window/039-two-sum-ii-sorted-array.c"
+    },
+    "040": {
+      "date": "2026-12-14",
+      "file": "08-two-pointers-and-sliding-window/040-three-sum.c"
+    },
+    "041": {
+      "date": "2026-12-14",
+      "file": "08-two-pointers-and-sliding-window/041-container-with-most-water.c"
+    },
+    "042": {
+      "date": "2026-12-14",
+      "file": "08-two-pointers-and-sliding-window/042-trapping-rain-water.c"
+    },
+    "043": {
+      "date": "2026-12-14",
+      "file": "08-two-pointers-and-sliding-window/043-minimum-size-subarray-sum.c"
+    },
+    "044": {
+      "date": "2026-12-14",
+      "file": "08-two-pointers-and-sliding-window/044-longest-substring-without-repeating-characters.c"
+    },
+    "045": {
+      "date": "2026-12-14",
+      "file": "08-two-pointers-and-sliding-window/045-max-consecutive-ones-iii.c"
+    },
+    "046": {
+      "date": "2026-12-14",
+      "file": "08-two-pointers-and-sliding-window/046-minimum-window-substring.c"
+    },
+    "047": {
+      "date": "2026-12-14",
+      "file": "08-two-pointers-and-sliding-window/047-remove-duplicates-from-sorted-array.c"
+    },
+    "048": {
+      "date": "2026-12-14",
+      "file": "08-two-pointers-and-sliding-window/048-squares-of-a-sorted-array.c"
+    },
+    "049": {
+      "date": "2026-12-14",
+      "file": "03-searching-sorting/049-merge-sorted-array.c"
+    },
+    "050": {
+      "date": "2026-12-14",
+      "file": "03-searching-sorting/050-sort-colors.c"
+    },
+    "051": {
+      "date": "2026-12-14",
+      "file": "03-searching-sorting/051-kth-largest-element-in-an-array.c"
+    },
+    "052": {
+      "date": "2026-12-14",
+      "file": "03-searching-sorting/052-search-in-rotated-sorted-array.c"
+    },
+    "053": {
+      "date": "2026-12-14",
+      "file": "03-searching-sorting/053-find-minimum-in-rotated-sorted-array.c"
+    },
+    "054": {
+      "date": "2026-12-14",
+      "file": "03-searching-sorting/054-top-k-frequent-elements.c"
+    },
+    "055": {
+      "date": "2026-12-14",
+      "file": "03-searching-sorting/055-search-a-2d-matrix.c"
+    },
+    "056": {
+      "date": "2026-12-14",
+      "file": "03-searching-sorting/056-find-first-and-last-position.c"
+    },
+    "057": {
+      "date": "2026-12-14",
+      "file": "03-searching-sorting/057-median-of-two-sorted-arrays.c"
+    },
+    "058": {
+      "date": "2026-12-14",
+      "file": "03-searching-sorting/058-koko-eating-bananas.c"
+    },
     "109": {
       "date": "2026-12-14",
       "file": "15-bit-manipulation/109-number-of-1-bits.c"
