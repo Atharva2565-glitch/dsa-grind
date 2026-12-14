@@ -82,6 +82,7 @@ The [live dashboard](https://atharva2565-glitch.github.io/dsa-grind/progress-das
 - **🧠 Pattern Quiz** — "Which pattern solves #030?" with 4 options; your score/streak/best are saved in your browser (the skill interviews actually test)
 - **⏱ Focus timer** — 25-minute sessions with start/pause/reset while you grind
 - **🔥 Submission calendar** — last 49 days heatmap (hover a square for its date and solve count, LeetCode-style)
+- **🔮 Black Box Lab** — a reverse-engineering game: a mystery algorithm (Kadane, Trapping Rain Water, Majority Element, …) hides behind a probe button. Feed it your own inputs, study the outputs, and name it within 3 guesses — fewer probes means a sharper rating. Today's mystery is date-seeded (same for everyone today); cracked count and fewest-probes are saved in your browser
 - **🎬 Algorithm visualizers** — step through or auto-play 9 animated walkthroughs (Binary Search #009, Two Sum II #039, Kadane #002, Sliding Window #044, Dutch Flag #050, Trapping Rain Water #042, Merge Intervals #021, Reverse Linked List #011, BST Inorder #067) with Prev/Next/Reset controls and a plain-English message per step
 
 ## ▶️ How to run

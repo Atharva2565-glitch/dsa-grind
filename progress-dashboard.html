@@ -30,7 +30,11 @@
   .topic .barwrap { grid-column:1 / -1; height:10px; }
   .topic small { color:#8f8a81; }
   .controls { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0; }
-  input[type=search], select { background:#0a0a0a; border:1px solid #3a332c; color:#fff; border-radius:999px; padding:10px 14px; font-size:.95rem; }
+  input[type=search], input[type=text], select { background:#0a0a0a; border:1px solid #3a332c; color:#fff; border-radius:999px; padding:10px 14px; font-size:.95rem; }
+  input[type=text] { width:100%; margin:6px 0; }
+  #bbHistory { margin:8px 0; padding-left:22px; color:#a8a29a; }
+  #bbHistory li { margin:3px 0; font-family:Consolas,monospace; }
+  #bbOut { color:#e8e4de; font-family:Consolas,monospace; }
   input[type=search] { flex:1; min-width:200px; }
   table { width:100%; border-collapse:collapse; font-size:.92rem; }
   th, td { text-align:left; padding:9px 10px; border-bottom:1px solid #26241f; }
@@ -127,6 +131,22 @@
       <h3>🔥 Submission calendar (last 49 days)</h3>
       <div class="heat" id="heatmap"></div>
       <p id="heatCaption"></p>
+    </div>
+    <div class="acard" style="grid-column:1/-1">
+      <h3>🔮 Black Box Lab — reverse-engineer the mystery algorithm</h3>
+      <p>A hidden algorithm is running behind this box. Probe it with inputs of your own (integers separated by commas, or a word), study the outputs, then name the algorithm. You get unlimited probes but only <b>3 guesses</b> — fewer probes, sharper deduction. Today's mystery is the same for everyone; hit "New mystery" any time for a fresh one.</p>
+      <input type="text" id="bbInput" placeholder="Probe input — e.g. -2, 1, -3, 4, -1, 2, 1 or a word like abcabcbb" aria-label="Probe input">
+      <div class="timer-row">
+        <button class="abtn" id="bbProbeBtn" type="button">Probe</button>
+        <select id="bbGuess" aria-label="Guess the algorithm"></select>
+        <button class="abtn" id="bbGuessBtn" type="button">Guess</button>
+        <button class="abtn ghost" id="bbRevealBtn" type="button">Reveal</button>
+        <button class="abtn ghost" id="bbNewBtn" type="button">New mystery</button>
+      </div>
+      <p id="bbOut">Mystery machine armed. Probe it with an input below — every answer is a clue.</p>
+      <ol id="bbHistory"></ol>
+      <p id="bbStatus"></p>
+      <p id="bbScore"></p>
     </div>
   </div>
   <h2>🎬 Algorithm Visualizers</h2>
@@ -546,6 +566,118 @@ $("vizNext").addEventListener("click", () => { vizStop(); if (vizIdx < vizSteps.
 $("vizPrev").addEventListener("click", () => { vizStop(); if (vizIdx > 0) { vizIdx--; vizRender(); } });
 $("vizReset").addEventListener("click", () => { vizStop(); vizIdx = 0; vizRender(); });
 vizLoad("binary");
+/* ---------- Black Box Lab: reverse-engineer the mystery algorithm ---------- */
+const BB_MACHINES = {
+  kadane: {name: "Maximum Subarray Sum (Kadane)", desc: "Largest sum of any contiguous subarray.", run: function (a) { let cur = a[0], best = a[0]; for (let i = 1; i < a.length; i++) { cur = Math.max(a[i], cur + a[i]); best = Math.max(best, cur); } return best; }},
+  rain: {name: "Trapping Rain Water", desc: "Total rain water trapped between elevation bars.", run: function (a) { let l = 0, r = a.length - 1, lmax = 0, rmax = 0, water = 0; while (l < r) { if (a[l] < a[r]) { lmax = Math.max(lmax, a[l]); water += Math.max(0, lmax - a[l]); l++; } else { rmax = Math.max(rmax, a[r]); water += Math.max(0, rmax - a[r]); r--; } } return water; }},
+  consecutive: {name: "Longest Consecutive Sequence", desc: "Length of the longest run of consecutive values (order does not matter).", run: function (a) { const u = Array.from(new Set(a)).sort((x, y) => x - y); let best = u.length ? 1 : 0, cur = 1; for (let i = 1; i < u.length; i++) { if (u[i] === u[i - 1] + 1) { cur++; if (cur > best) best = cur; } else cur = 1; } return best; }},
+  container: {name: "Container With Most Water", desc: "Largest area between two bars and the width between them.", run: function (a) { let l = 0, r = a.length - 1, best = 0; while (l < r) { const area = Math.min(a[l], a[r]) * (r - l); if (area > best) best = area; if (a[l] < a[r]) l++; else r--; } return best; }},
+  product: {name: "Product of Array Except Self", desc: "For each index, the product of every other element (output is a list).", run: function (a) { const n = a.length, out = new Array(n).fill(1); let suf = 1; for (let i = n - 1; i >= 0; i--) { out[i] = suf; suf *= a[i]; } let pre = 1; for (let i = 0; i < n; i++) { out[i] *= pre; pre *= a[i]; } return out.join(", "); }},
+  majority: {name: "Majority Element", desc: "The value appearing more than n/2 times, or -1 when there is none.", run: function (a) { const counts = {}; for (const v of a) counts[v] = (counts[v] || 0) + 1; for (const k in counts) { if (counts[k] > a.length / 2) return Number(k); } return -1; }},
+  maxproduct: {name: "Maximum Product Subarray", desc: "Largest product of any contiguous subarray (negatives can flip the sign!).", run: function (a) { let mx = a[0], mn = a[0], best = a[0]; for (let i = 1; i < a.length; i++) { const pmx = mx, pmn = mn; mx = Math.max(a[i], pmx * a[i], pmn * a[i]); mn = Math.min(a[i], pmx * a[i], pmn * a[i]); best = Math.max(best, mx); } return best; }},
+  substring: {name: "Longest Substring Without Repeating Characters", desc: "Length of the longest repeat-free substring of the word you probe with.", run: function (s) { const last = {}; let l = 0, best = 0; for (let i = 0; i < s.length; i++) { const c = s[i]; if (last[c] !== undefined && last[c] >= l) l = last[c] + 1; last[c] = i; if (i - l + 1 > best) best = i - l + 1; } return best; }}
+};
+const BB_ORDER = ["kadane", "rain", "consecutive", "container", "product", "majority", "maxproduct", "substring"];
+let bbSecretKey = null, bbProbes = 0, bbLives = 3, bbOver = false;
+function bbDailyKey() {
+  const n = new Date();
+  const seed = n.getFullYear() * 372 + (n.getMonth() + 1) * 31 + n.getDate();
+  return BB_ORDER[seed % BB_ORDER.length];
+}
+function bbLoadScore() { try { return JSON.parse(localStorage.getItem("dsaBlackBox")) || {solved: 0, best: 0}; } catch (e) { return {solved: 0, best: 0}; } }
+function bbSaveScore(s) { try { localStorage.setItem("dsaBlackBox", JSON.stringify(s)); } catch (e) {} }
+function bbPaintScore() {
+  const s = bbLoadScore();
+  $("bbScore").textContent = "Black boxes cracked: " + s.solved + (s.best ? " · fewest probes: " + s.best : "");
+}
+function bbStatus(extra) {
+  $("bbStatus").textContent = "Probes used: " + bbProbes + " · Guesses left: " + bbLives + (extra ? " · " + extra : "");
+}
+function bbStart(key) {
+  bbSecretKey = key || bbDailyKey();
+  bbProbes = 0; bbLives = 3; bbOver = false;
+  $("bbHistory").innerHTML = "";
+  $("bbOut").textContent = "Mystery machine armed. Probe it with an input below — every answer is a clue.";
+  $("bbGuess").value = "";
+  $("bbProbeBtn").disabled = false;
+  $("bbGuessBtn").disabled = false;
+  bbStatus();
+}
+function bbRevealText(prefix) {
+  const m = BB_MACHINES[bbSecretKey];
+  $("bbStatus").textContent = prefix + " It was: " + m.name + " — " + m.desc;
+}
+$("bbProbeBtn").addEventListener("click", () => {
+  if (bbOver) { $("bbOut").textContent = "This mystery is over — hit New mystery."; return; }
+  const raw = $("bbInput").value.trim();
+  if (!raw) { $("bbOut").textContent = "Type a probe first."; return; }
+  const machine = BB_MACHINES[bbSecretKey];
+  let result;
+  if (bbSecretKey === "substring") {
+    result = machine.run(raw.replace(/,/g, ""));
+  } else {
+    const parts = raw.split(/[\s,]+/).filter(Boolean);
+    const nums = parts.map(Number);
+    if (nums.length === 0 || nums.some((x) => !Number.isFinite(x))) {
+      $("bbOut").textContent = "That probe looks like words, not numbers. This machine seems to want integers (commas optional).";
+      return;
+    }
+    result = machine.run(nums);
+  }
+  bbProbes++;
+  const li = document.createElement("li");
+  li.textContent = raw + "  →  " + result;
+  $("bbHistory").appendChild(li);
+  $("bbOut").textContent = "Output: " + result;
+  bbStatus(bbProbes >= 8 ? "Hint: try negatives, duplicates, zeros, sorted vs reversed orders — each separates different algorithms." : "");
+});
+$("bbGuessBtn").addEventListener("click", () => {
+  if (bbOver) return;
+  const chosen = $("bbGuess").value;
+  if (!chosen) { bbStatus("Pick a guess from the list first."); return; }
+  if (chosen === bbSecretKey) {
+    bbOver = true;
+    const s = bbLoadScore();
+    s.solved++;
+    if (!s.best || bbProbes < s.best) s.best = bbProbes;
+    bbSaveScore(s);
+    bbPaintScore();
+    const rating = bbProbes <= 3 ? "Legendary deduction!" : (bbProbes <= 6 ? "Sharp detective work!" : "Solved — fewer probes next time!");
+    bbRevealText("Correct! " + rating + " Solved in " + bbProbes + " probe(s).");
+    $("bbOut").textContent = "Cracked in " + bbProbes + " probe(s). Hit New mystery for another.";
+    $("bbProbeBtn").disabled = true;
+    $("bbGuessBtn").disabled = true;
+  } else {
+    bbLives--;
+    if (bbLives <= 0) {
+      bbOver = true;
+      bbRevealText("Out of guesses.");
+      $("bbGuessBtn").disabled = true;
+    } else {
+      bbStatus("Wrong guess — " + bbLives + " left. Probe smarter before guessing again.");
+    }
+  }
+});
+$("bbRevealBtn").addEventListener("click", () => {
+  if (bbOver) return;
+  bbOver = true;
+  bbRevealText("Revealed (does not count as cracked).");
+  $("bbGuessBtn").disabled = true;
+});
+$("bbNewBtn").addEventListener("click", () => {
+  let key = bbSecretKey;
+  while (key === bbSecretKey) key = BB_ORDER[Math.floor(Math.random() * BB_ORDER.length)];
+  bbStart(key);
+  $("bbInput").focus();
+});
+BB_ORDER.forEach((k) => {
+  const o = document.createElement("option");
+  o.value = k;
+  o.textContent = BB_MACHINES[k].name;
+  $("bbGuess").appendChild(o);
+});
+bbStart(bbDailyKey());
+bbPaintScore();
 /* Submission heatmap: last 49 days */
 (function () {
   const counts = {};
