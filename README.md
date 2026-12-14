@@ -2,7 +2,7 @@
 
 A daily data-structures & algorithms practice repo: one problem a day, solved cleanly in **C** first (the language of placement tests and lab exams), with **Java mirrors** for core problems so the same pattern is learned twice.
 
-Started: December 2026 · Goal: finish the full **108-problem bank** before placements.
+Started: December 2026 · Goal: finish the full **116-problem bank** (108 core + 8 bonus Bit Manipulation problems) before placements.
 
 [![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-2ea44f?style=for-the-badge)](https://atharva2565-glitch.github.io/dsa-grind/progress-dashboard.html)
 [![GitHub Stars](https://img.shields.io/github/stars/Atharva2565-glitch/dsa-grind?style=for-the-badge)](https://github.com/Atharva2565-glitch/dsa-grind/stargazers)
@@ -40,9 +40,11 @@ Started: December 2026 · Goal: finish the full **108-problem bank** before plac
 | 14 | 2026-12-10 | 014 Climbing Stairs | C | ✅ |
 | 15 | 2026-12-10 | 015 Valid Parentheses | C | ✅ |
 | 16 | 2026-12-10 | 016 Evaluate Reverse Polish Notation | C | ✅ |
-| 17 |  | _next problem…_ |  | ⬜ |
+| 17 | 2026-12-14 | 017 Product of Array Except Self | C | ✅ |
 
-**Current: 16/108 solved (seed run) — live report in [`PROGRESS.md`](PROGRESS.md), updated automatically by the tracker below.**
+**2026-12-14 session:** solved `017`–`038` (all remaining Arrays, Strings and Hashing) plus the new Bit Manipulation set `109`–`116` — 30 problems in one day, each compile-checked by the tracker. Arrays, Strings, Hashing and Bit Manipulation are now at 100%.
+
+**Current: 46/116 solved (40%) — live report in [`PROGRESS.md`](PROGRESS.md), updated automatically by the tracker below.**
 
 ## 📚 Topics
 
@@ -62,9 +64,10 @@ Started: December 2026 · Goal: finish the full **108-problem bank** before plac
 | 12 | Backtracking | 6 | [`12-backtracking/`](12-backtracking/) |
 | 13 | Heaps | 4 | [`13-heaps/`](13-heaps/) |
 | 14 | Advanced DP | 6 | [`14-advanced-dp/`](14-advanced-dp/) |
-| | **Total** | **108** | |
+| 15 | Bit Manipulation (bonus) | 8 | [`15-bit-manipulation/`](15-bit-manipulation/) |
+| | **Total** | **116** | |
 
-Problems `001`–`016` ship fully solved. Problems `017`–`108` are practice questions with a full statement, sample input/output, pattern hint and a `TODO` stub — solve them one by one and mark them done with the tracker (below).
+Problems `001`–`038` and `109`–`116` are solved (dated in [`progress.json`](progress.json)). Problems `039`–`108` are practice questions with a full statement, sample input/output, pattern hint and a `TODO` stub — solve them one by one and mark them done with the tracker (below).
 
 ## 🧩 Problem list
 

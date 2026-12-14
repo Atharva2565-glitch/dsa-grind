@@ -172,6 +172,19 @@ Skeleton: `dfs(idx) { if done → record; for each choice { apply; dfs; undo } }
 | Two-string DP | longest common subsequence | match → diag+1; else max(top, left) | [107](14-advanced-dp/107-longest-common-subsequence.c) |
 | String decoding DP | decode ways | `dp[i]` from letter at i; guard leading zeros (the classic trap) | [108](14-advanced-dp/108-decode-ways.c) |
 
+## Bit Manipulation
+
+| Pattern | When you see | Skeleton idea | Practice |
+|---|---|---|---|
+| Brian Kernighan popcount | "number of 1 bits" | `while (n) { n &= n - 1; count++; }` — clears lowest set bit | [109](15-bit-manipulation/109-number-of-1-bits.c) |
+| XOR cancel / range XOR | missing number, single number | `x ^ x = 0`, `x ^ 0 = x` — XOR all candidates, survivor remains | [110](15-bit-manipulation/110-missing-number.c), [030](07-hashing/030-single-number.c) |
+| Single-set-bit test | "power of two / four" | `n > 0 && (n & (n - 1)) == 0` | [111](15-bit-manipulation/111-power-of-two.c) |
+| Bit reversal loop | "reverse bits" | 32 fixed rounds: feed low bit of input into low bit of result | [112](15-bit-manipulation/112-reverse-bits.c) |
+| DP on `i >> 1` | "count bits for 0..n" | `bits[i] = bits[i >> 1] + (i & 1)` | [113](15-bit-manipulation/113-counting-bits.c) |
+| XOR + popcount | "hamming distance" | differing bits = popcount(x ^ y) | [114](15-bit-manipulation/114-hamming-distance.c) |
+| Per-bit counts mod k | "appears thrice except one" | count ones per bit position over all numbers; `% 3` rebuilds the answer | [115](15-bit-manipulation/115-single-number-ii.c) |
+| Common-prefix shift | "AND of range [m, n]" | shift both ends right together until equal; shift back left | [116](15-bit-manipulation/116-bitwise-and-of-numbers-range.c) |
+
 ---
 
 **How to use this file:** before solving a problem, scan the tables and say

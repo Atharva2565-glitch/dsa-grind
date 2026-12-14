@@ -63,6 +63,126 @@
     "016": {
       "date": "2026-12-10",
       "file": "06-stacks/016-evaluate-reverse-polish-notation.c"
+    },
+    "017": {
+      "date": "2026-12-14",
+      "file": "01-arrays/017-product-of-array-except-self.c"
+    },
+    "018": {
+      "date": "2026-12-14",
+      "file": "01-arrays/018-rotate-array.c"
+    },
+    "019": {
+      "date": "2026-12-14",
+      "file": "01-arrays/019-set-matrix-zeroes.c"
+    },
+    "020": {
+      "date": "2026-12-14",
+      "file": "01-arrays/020-spiral-matrix.c"
+    },
+    "021": {
+      "date": "2026-12-14",
+      "file": "01-arrays/021-merge-intervals.c"
+    },
+    "022": {
+      "date": "2026-12-14",
+      "file": "01-arrays/022-pascals-triangle.c"
+    },
+    "023": {
+      "date": "2026-12-14",
+      "file": "02-strings/023-valid-palindrome.c"
+    },
+    "024": {
+      "date": "2026-12-14",
+      "file": "02-strings/024-longest-common-prefix.c"
+    },
+    "025": {
+      "date": "2026-12-14",
+      "file": "02-strings/025-string-to-integer-atoi.c"
+    },
+    "026": {
+      "date": "2026-12-14",
+      "file": "02-strings/026-longest-palindromic-substring.c"
+    },
+    "027": {
+      "date": "2026-12-14",
+      "file": "02-strings/027-find-first-occurrence.c"
+    },
+    "028": {
+      "date": "2026-12-14",
+      "file": "02-strings/028-reverse-words-in-a-string.c"
+    },
+    "029": {
+      "date": "2026-12-14",
+      "file": "07-hashing/029-contains-duplicate.c"
+    },
+    "030": {
+      "date": "2026-12-14",
+      "file": "07-hashing/030-single-number.c"
+    },
+    "031": {
+      "date": "2026-12-14",
+      "file": "07-hashing/031-intersection-of-two-arrays.c"
+    },
+    "032": {
+      "date": "2026-12-14",
+      "file": "07-hashing/032-happy-number.c"
+    },
+    "033": {
+      "date": "2026-12-14",
+      "file": "07-hashing/033-longest-consecutive-sequence.c"
+    },
+    "034": {
+      "date": "2026-12-14",
+      "file": "07-hashing/034-group-anagrams.c"
+    },
+    "035": {
+      "date": "2026-12-14",
+      "file": "07-hashing/035-subarray-sum-equals-k.c"
+    },
+    "036": {
+      "date": "2026-12-14",
+      "file": "07-hashing/036-ransom-note.c"
+    },
+    "037": {
+      "date": "2026-12-14",
+      "file": "07-hashing/037-first-missing-positive.c"
+    },
+    "038": {
+      "date": "2026-12-14",
+      "file": "07-hashing/038-valid-sudoku.c"
+    },
+    "109": {
+      "date": "2026-12-14",
+      "file": "15-bit-manipulation/109-number-of-1-bits.c"
+    },
+    "110": {
+      "date": "2026-12-14",
+      "file": "15-bit-manipulation/110-missing-number.c"
+    },
+    "111": {
+      "date": "2026-12-14",
+      "file": "15-bit-manipulation/111-power-of-two.c"
+    },
+    "112": {
+      "date": "2026-12-14",
+      "file": "15-bit-manipulation/112-reverse-bits.c"
+    },
+    "113": {
+      "date": "2026-12-14",
+      "file": "15-bit-manipulation/113-counting-bits.c"
+    },
+    "114": {
+      "date": "2026-12-14",
+      "file": "15-bit-manipulation/114-hamming-distance.c"
+    },
+    "115": {
+      "date": "2026-12-14",
+      "file": "15-bit-manipulation/115-single-number-ii.c"
+    },
+    "116": {
+      "date": "2026-12-14",
+      "file": "15-bit-manipulation/116-bitwise-and-of-numbers-range.c"
     }
   }
 }

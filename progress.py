@@ -247,9 +247,16 @@ def regenerate(problems, solved):
     REPORT_FILE.write_text("\n".join(lines), encoding="utf-8")
 
     # ---------- progress-dashboard.html ----------
+    diff_stats = {}
+    for p in problems:
+        d = diff_stats.setdefault(p["difficulty"] or "Unknown", {"done": 0, "total": 0})
+        d["total"] += 1
+        if p["num"] in solved:
+            d["done"] += 1
     data = {
         "done": s["done"], "total": s["total"], "pct": s["pct"],
         "streak": s["streak"], "activeDays": len(s["active_days"]),
+        "diffStats": diff_stats,
         "generated": today,
         "topics": [
             {"name": t, "folder": s["topics"][t]["folder"],
@@ -493,6 +500,9 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
     <div class="stat"><b id="stDone">0</b><span>solved</span></div>
     <div class="stat"><b id="stStreak">0</b><span>day streak</span></div>
     <div class="stat"><b id="stDays">0</b><span>active days</span></div>
+    <div class="stat"><b id="stEasy">0/0</b><span>Easy solved</span></div>
+    <div class="stat"><b id="stMedium">0/0</b><span>Medium solved</span></div>
+    <div class="stat"><b id="stHard">0/0</b><span>Hard solved</span></div>
   </div>
   <div class="barwrap" role="progressbar" aria-label="Overall progress"><div class="barfill" id="mainBar"></div></div>
   <p class="sub" id="nextUp" style="margin-top:10px"></p>
@@ -519,6 +529,12 @@ $("stPct").textContent = DATA.pct + "%";
 $("stDone").textContent = DATA.done + "/" + DATA.total;
 $("stStreak").textContent = DATA.streak;
 $("stDays").textContent = DATA.activeDays;
+if (DATA.diffStats) {
+  ["Easy", "Medium", "Hard"].forEach(function (d) {
+    const el = $("st" + d);
+    if (el && DATA.diffStats[d]) el.textContent = DATA.diffStats[d].done + "/" + DATA.diffStats[d].total;
+  });
+}
 requestAnimationFrame(() => { $("mainBar").style.width = DATA.pct + "%"; });
 const next = DATA.problems.find(p => !p.done);
 $("nextUp").innerHTML = next ? ("Next up: <code>" + next.num + "</code> " + next.title + " - solve <code>" + next.file + "</code>, then run <code>python progress.py done " + next.num + "</code>") : "All problems solved. Legend status.";
