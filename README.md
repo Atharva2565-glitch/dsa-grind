@@ -7,10 +7,15 @@ Started: December 2026 · Goal: finish the full **108-problem bank** before plac
 [![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-2ea44f?style=for-the-badge)](https://atharva2565-glitch.github.io/dsa-grind/progress-dashboard.html)
 [![GitHub Stars](https://img.shields.io/github/stars/Atharva2565-glitch/dsa-grind?style=for-the-badge)](https://github.com/Atharva2565-glitch/dsa-grind/stargazers)
 ![License](https://img.shields.io/github/license/Atharva2565-glitch/dsa-grind?style=for-the-badge)
+![Progress](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FAtharva2565-glitch%2Fdsa-grind%2Fmain%2Fdocs%2Fprogress-badge.json)
 
 **Live dashboard:** https://atharva2565-glitch.github.io/dsa-grind/progress-dashboard.html
 
-**Progress:** see [`PROGRESS.md`](PROGRESS.md) (auto-generated report) or open [`progress-dashboard.html`](progress-dashboard.html) in a browser for the visual dashboard — overall %, per-topic bars, streak, and a searchable problem list.
+![Demo: progress dashboard with filters by status, topic and difficulty](docs/demo.gif)
+
+**Progress:** see [`PROGRESS.md`](PROGRESS.md) (auto-generated report) or open [`progress-dashboard.html`](progress-dashboard.html) in a browser for the visual dashboard — overall %, per-topic bars, streak, and a searchable problem list with **status / topic / difficulty filters**.
+
+**Study the patterns first:** [`CHEAT-SHEETS.md`](CHEAT-SHEETS.md) maps every pattern (Kadane, two pointers, monotonic stack, binary-search-on-answer, …) to the exact problems in this bank — read the pattern, then solve without looking.
 
 ## 🔥 Streak
 
@@ -111,7 +116,8 @@ The tracker (`progress.py`, stdlib-only, no dependencies):
 - regenerates **`PROGRESS.md`** — overall bar, per-topic bars, and every
   problem with ✅ Done (date) / ⬜ Pending — plus a self-contained
   **`progress-dashboard.html`** you can open in any browser (no server
-  needed) with search and topic/status filters
+  needed) with search and status/topic/difficulty filters, and the
+  **`docs/progress-badge.json`** behind the progress badge at the top
 
 ## ➕ Adding a new problem beyond the bank
 
