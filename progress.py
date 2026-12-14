@@ -487,6 +487,24 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   .pill.pending { color:#a8a29a; }
   code { color:#ffb59d; font-family:Consolas,monospace; font-size:.82rem; }
   a { color:#ff7a45; }
+  .arena { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; margin:14px 0; }
+  .acard { background:#141414; border:1px solid #26241f; border-radius:12px; padding:14px; }
+  .acard h3 { margin:0 0 8px; font-size:1rem; color:#fff; }
+  .acard p { margin:6px 0; color:#a8a29a; line-height:1.5; }
+  .abtn { background:#f04b22; color:#fff; border:none; border-radius:999px; padding:8px 16px; font-weight:bold; cursor:pointer; font-size:.9rem; }
+  .abtn:hover { background:#ff6a3d; }
+  .abtn.ghost { background:#26241f; color:#e8e4de; }
+  .quizopt { display:block; width:100%; text-align:left; margin:5px 0; background:#1d1d1d; color:#e8e4de; border:1px solid #3a332c; border-radius:10px; padding:9px 12px; cursor:pointer; font-size:.95rem; }
+  .quizopt:hover:not(:disabled) { border-color:#f04b22; }
+  .quizopt.right { background:#14532d; border-color:#22c55e; color:#bbf7d0; }
+  .quizopt.wrong { background:#7f1d1d; border-color:#ef4444; color:#fecaca; }
+  .quizopt:disabled { cursor:default; }
+  #timerText { font-size:2rem; font-weight:bold; color:#ff7a45; font-family:Consolas,monospace; margin:4px 0 10px; }
+  .timer-row { display:flex; gap:6px; flex-wrap:wrap; }
+  .heat { display:flex; flex-wrap:wrap; gap:4px; }
+  .hcell { width:14px; height:14px; border-radius:3px; background:#26241f; }
+  .hcell.l1 { background:#134e2e; } .hcell.l2 { background:#166534; }
+  .hcell.l3 { background:#22c55e; } .hcell.l4 { background:#86efac; }
   @media (prefers-reduced-motion: reduce) { .barfill { transition:none; } }
 </style>
 </head>
@@ -506,6 +524,42 @@ DASHBOARD_TEMPLATE = """<!DOCTYPE html>
   </div>
   <div class="barwrap" role="progressbar" aria-label="Overall progress"><div class="barfill" id="mainBar"></div></div>
   <p class="sub" id="nextUp" style="margin-top:10px"></p>
+  <h2>Practice Arena</h2>
+  <div class="arena">
+    <div class="acard">
+      <h3>📅 Problem of the Day</h3>
+      <p id="dotText">Loading today's problem…</p>
+      <button class="abtn" id="dotOpen" type="button">Open in list below</button>
+    </div>
+    <div class="acard">
+      <h3>🎲 Pick for me</h3>
+      <p>Can't decide what to solve? Spin for a random pending problem.</p>
+      <button class="abtn" id="spinBtn" type="button">Spin a problem</button>
+      <p id="pickResult"></p>
+    </div>
+    <div class="acard">
+      <h3>🧠 Pattern Quiz</h3>
+      <p id="quizQ">Guess the pattern:</p>
+      <div id="quizOpts"></div>
+      <p id="quizFeedback"></p>
+      <p id="quizScore"></p>
+      <button class="abtn ghost" id="quizNext" type="button" hidden>Next question</button>
+    </div>
+    <div class="acard">
+      <h3>⏱ Focus timer (25 min)</h3>
+      <div id="timerText">25:00</div>
+      <div class="timer-row">
+        <button class="abtn" id="timerStart" type="button">Start</button>
+        <button class="abtn ghost" id="timerPause" type="button">Pause</button>
+        <button class="abtn ghost" id="timerReset" type="button">Reset</button>
+      </div>
+    </div>
+    <div class="acard" style="grid-column:1/-1">
+      <h3>🔥 Submission calendar (last 49 days)</h3>
+      <div class="heat" id="heatmap"></div>
+      <p id="heatCaption"></p>
+    </div>
+  </div>
   <h2>By topic</h2>
   <div id="topics"></div>
   <h2>All problems</h2>
@@ -556,6 +610,129 @@ function render() {
 }
 ["search","filter","topicFilter","diffFilter"].forEach(id => $(id).addEventListener("input", render));
 render();
+
+/* ---------- Practice Arena ---------- */
+const pending = DATA.problems.filter(p => !p.done);
+function openProblem(num) {
+  $("search").value = num;
+  $("filter").value = "all"; $("topicFilter").value = "all"; $("diffFilter").value = "all";
+  render();
+  const rows = document.querySelectorAll("#rows tr");
+  for (const r of rows) {
+    if (r.cells && r.cells[0].textContent === num) { r.scrollIntoView({block: "center"}); r.style.outline = "2px solid #f04b22"; break; }
+  }
+}
+/* Problem of the Day: deterministic pick from pending by date */
+let dotProblem = null;
+if (pending.length) {
+  const now = new Date();
+  const seed = now.getFullYear() * 372 + (now.getMonth() + 1) * 31 + now.getDate();
+  dotProblem = pending[seed % pending.length];
+  $("dotText").innerHTML = "<code>#" + dotProblem.num + "</code> <strong>" + dotProblem.title + "</strong> (" + dotProblem.difficulty + ") · " + dotProblem.topic;
+  $("dotOpen").addEventListener("click", () => openProblem(dotProblem.num));
+} else {
+  $("dotText").textContent = "Everything solved. Legend status.";
+  $("dotOpen").style.display = "none";
+}
+/* Random picker */
+let picked = null;
+$("spinBtn").addEventListener("click", () => {
+  if (!pending.length) { $("pickResult").textContent = "Nothing pending — all solved!"; return; }
+  picked = pending[Math.floor(Math.random() * pending.length)];
+  $("pickResult").innerHTML = "Grind <code>#" + picked.num + "</code> " + picked.title + " (" + picked.difficulty + ") — click Spin again to open it, or <a href='#' id='pickOpen'>open it now ↓</a>";
+  const link = $("pickOpen");
+  if (link) link.addEventListener("click", (e) => { e.preventDefault(); openProblem(picked.num); });
+});
+/* Pattern Quiz */
+const QUIZ_PATTERNS = {
+  "001": "Hash-map complement lookup", "002": "Kadane's algorithm", "003": "In-place two pointers (swap)",
+  "004": "Boyer-Moore majority vote", "005": "Min-so-far scan", "006": "Frequency counting",
+  "009": "Binary search", "010": "Binary search (lower bound)", "011": "Three-pointer reversal",
+  "012": "Slow/fast pointers (Floyd)", "013": "Memoized recursion / DP", "015": "Stack matching",
+  "017": "Prefix/suffix products", "021": "Sort + merge intervals sweep", "023": "Two pointers from both ends",
+  "026": "Expand around center", "030": "XOR cancellation", "033": "Hash set consecutive runs",
+  "035": "Prefix sums + frequency map", "037": "In-place cycle placement", "039": "Two pointers on sorted array",
+  "044": "Sliding window with shrinking", "058": "Binary search on the answer", "081": "Topological sort (Kahn)",
+  "093": "Backtracking choose/exclude", "103": "Unbounded knapsack DP", "109": "Brian Kernighan popcount"
+};
+const quizPool = DATA.problems.filter(p => QUIZ_PATTERNS[p.num]);
+let quizCurrent = null, quizAnswer = null;
+function quizLoad() { try { return JSON.parse(localStorage.getItem("dsaArenaQuiz")) || {correct: 0, total: 0, streak: 0, best: 0}; } catch (e) { return {correct: 0, total: 0, streak: 0, best: 0}; } }
+function quizSave(s) { try { localStorage.setItem("dsaArenaQuiz", JSON.stringify(s)); } catch (e) {} }
+function quizPaint(s) { $("quizScore").textContent = "Score " + s.correct + "/" + s.total + " · streak " + s.streak + " · best " + s.best; }
+function newQuiz() {
+  if (!quizPool.length) { $("quizQ").textContent = "No quiz questions yet."; return; }
+  quizCurrent = quizPool[Math.floor(Math.random() * quizPool.length)];
+  quizAnswer = QUIZ_PATTERNS[quizCurrent.num];
+  const all = Array.from(new Set(Object.values(QUIZ_PATTERNS)));
+  const opts = [quizAnswer];
+  while (opts.length < 4) { const c = all[Math.floor(Math.random() * all.length)]; if (!opts.includes(c)) opts.push(c); }
+  for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = opts[i]; opts[i] = opts[j]; opts[j] = t; }
+  $("quizQ").innerHTML = "Which pattern solves <code>#" + quizCurrent.num + " " + quizCurrent.title + "</code> (" + quizCurrent.difficulty + ")?";
+  $("quizFeedback").textContent = "";
+  $("quizNext").hidden = true;
+  const wrap = $("quizOpts");
+  wrap.innerHTML = "";
+  opts.forEach((opt) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "quizopt"; b.textContent = opt;
+    b.addEventListener("click", () => {
+      const s = quizLoad();
+      s.total++;
+      const right = (opt === quizAnswer);
+      if (right) { s.correct++; s.streak++; if (s.streak > s.best) s.best = s.streak; }
+      else { s.streak = 0; }
+      quizSave(s);
+      wrap.querySelectorAll(".quizopt").forEach((x) => {
+        x.disabled = true;
+        if (x.textContent === quizAnswer) x.classList.add("right");
+        else if (x === b) x.classList.add("wrong");
+      });
+      $("quizFeedback").textContent = right ? "Correct — nice pattern sense!" : "Not quite — the pattern is: " + quizAnswer;
+      $("quizNext").hidden = false;
+      quizPaint(s);
+    });
+    wrap.appendChild(b);
+  });
+  quizPaint(quizLoad());
+}
+$("quizNext").addEventListener("click", newQuiz);
+newQuiz();
+/* Focus timer */
+let timerSec = 1500, timerInt = null;
+function timerPaint() {
+  const mm = String(Math.floor(timerSec / 60)).padStart(2, "0");
+  const ss = String(timerSec % 60).padStart(2, "0");
+  $("timerText").textContent = mm + ":" + ss;
+}
+$("timerStart").addEventListener("click", () => {
+  if (timerInt) return;
+  if (timerSec === 0) timerSec = 1500;
+  timerPaint();
+  timerInt = setInterval(() => {
+    if (timerSec > 0) { timerSec--; timerPaint(); }
+    if (timerSec === 0) { clearInterval(timerInt); timerInt = null; $("timerText").textContent = "DONE"; }
+  }, 1000);
+});
+$("timerPause").addEventListener("click", () => { if (timerInt) { clearInterval(timerInt); timerInt = null; } });
+$("timerReset").addEventListener("click", () => { if (timerInt) { clearInterval(timerInt); timerInt = null; } timerSec = 1500; timerPaint(); });
+timerPaint();
+/* Submission heatmap: last 49 days */
+(function () {
+  const counts = {};
+  DATA.problems.forEach((p) => { if (p.done && p.date) counts[p.date] = (counts[p.date] || 0) + 1; });
+  function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  let html = "";
+  for (let off = 48; off >= 0; off--) {
+    const d = new Date(today); d.setDate(d.getDate() - off);
+    const key = iso(d), c = counts[key] || 0;
+    const cls = c === 0 ? "hcell" : c === 1 ? "hcell l1" : c <= 4 ? "hcell l2" : c <= 9 ? "hcell l3" : "hcell l4";
+    html += '<div class="' + cls + '" title="' + key + ": " + c + ' solved"></div>';
+  }
+  $("heatmap").innerHTML = html;
+  $("heatCaption").textContent = Object.keys(counts).length + " active day(s) in your history · hover a square for its date";
+})();
 </script>
 </body>
 </html>

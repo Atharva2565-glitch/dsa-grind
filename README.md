@@ -73,6 +73,16 @@ Problems `001`–`038` and `109`–`116` are solved (dated in [`progress.json`](
 
 The full list of all 108 problems — with difficulty, topic and ✅/⬜ status — lives in the auto-generated **[`PROGRESS.md`](PROGRESS.md)** report. Problems `001`–`016` (Two Sum, Kadane's Maximum Subarray, Binary Search, Reverse Linked List, Valid Parentheses, RPN…) ship solved with Java mirrors for the core ones; every file starts with a comment block giving the statement, the pattern/key idea, complexity and a sample input/output.
 
+## 🕹️ Practice Arena (on the live dashboard)
+
+The [live dashboard](https://atharva2565-glitch.github.io/dsa-grind/progress-dashboard.html) is not just a report — it is a small practice arena:
+
+- **📅 Problem of the Day** — a deterministic pending problem chosen from today's date; one click filters the list to it
+- **🎲 Pick for me** — spin for a random pending problem when you cannot decide
+- **🧠 Pattern Quiz** — "Which pattern solves #030?" with 4 options; your score/streak/best are saved in your browser (the skill interviews actually test)
+- **⏱ Focus timer** — 25-minute sessions with start/pause/reset while you grind
+- **🔥 Submission calendar** — last 49 days heatmap (hover a square for its date and solve count, LeetCode-style)
+
 ## ▶️ How to run
 
 ### C
