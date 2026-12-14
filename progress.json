@@ -232,6 +232,86 @@
       "date": "2026-12-14",
       "file": "03-searching-sorting/058-koko-eating-bananas.c"
     },
+    "059": {
+      "date": "2026-12-14",
+      "file": "04-linked-lists/059-merge-two-sorted-lists.c"
+    },
+    "060": {
+      "date": "2026-12-14",
+      "file": "04-linked-lists/060-remove-nth-node-from-end.c"
+    },
+    "061": {
+      "date": "2026-12-14",
+      "file": "04-linked-lists/061-palindrome-linked-list.c"
+    },
+    "062": {
+      "date": "2026-12-14",
+      "file": "04-linked-lists/062-add-two-numbers.c"
+    },
+    "063": {
+      "date": "2026-12-14",
+      "file": "04-linked-lists/063-rotate-list.c"
+    },
+    "064": {
+      "date": "2026-12-14",
+      "file": "04-linked-lists/064-swap-nodes-in-pairs.c"
+    },
+    "065": {
+      "date": "2026-12-14",
+      "file": "04-linked-lists/065-copy-list-with-random-pointer.c"
+    },
+    "066": {
+      "date": "2026-12-14",
+      "file": "04-linked-lists/066-odd-even-linked-list.c"
+    },
+    "067": {
+      "date": "2026-12-14",
+      "file": "09-trees/067-binary-tree-inorder-traversal.c"
+    },
+    "068": {
+      "date": "2026-12-14",
+      "file": "09-trees/068-binary-tree-preorder-traversal.c"
+    },
+    "069": {
+      "date": "2026-12-14",
+      "file": "09-trees/069-binary-tree-postorder-traversal.c"
+    },
+    "070": {
+      "date": "2026-12-14",
+      "file": "09-trees/070-binary-tree-level-order-traversal.c"
+    },
+    "071": {
+      "date": "2026-12-14",
+      "file": "09-trees/071-maximum-depth-of-binary-tree.c"
+    },
+    "072": {
+      "date": "2026-12-14",
+      "file": "09-trees/072-invert-binary-tree.c"
+    },
+    "073": {
+      "date": "2026-12-14",
+      "file": "09-trees/073-symmetric-tree.c"
+    },
+    "074": {
+      "date": "2026-12-14",
+      "file": "09-trees/074-lowest-common-ancestor.c"
+    },
+    "075": {
+      "date": "2026-12-14",
+      "file": "09-trees/075-validate-binary-search-tree.c"
+    },
+    "076": {
+      "date": "2026-12-14",
+      "file": "09-trees/076-kth-smallest-in-bst.c"
+    },
+    "077": {
+      "date": "2026-12-14",
+      "file": "09-trees/077-diameter-of-binary-tree.c"
+    },
+    "078": {
+      "date": "2026-12-14",
+      "file": "09-trees/078-binary-tree-maximum-path-sum.c"
+    },
     "109": {
       "date": "2026-12-14",
       "file": "15-bit-manipulation/109-number-of-1-bits.c"
