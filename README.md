@@ -4,6 +4,12 @@ A daily data-structures & algorithms practice repo: one problem a day, solved cl
 
 Started: December 2026 · Goal: finish the full **108-problem bank** before placements.
 
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-2ea44f?style=for-the-badge)](https://atharva2565-glitch.github.io/dsa-grind/progress-dashboard.html)
+[![GitHub Stars](https://img.shields.io/github/stars/Atharva2565-glitch/dsa-grind?style=for-the-badge)](https://github.com/Atharva2565-glitch/dsa-grind/stargazers)
+![License](https://img.shields.io/github/license/Atharva2565-glitch/dsa-grind?style=for-the-badge)
+
+**Live dashboard:** https://atharva2565-glitch.github.io/dsa-grind/progress-dashboard.html
+
 **Progress:** see [`PROGRESS.md`](PROGRESS.md) (auto-generated report) or open [`progress-dashboard.html`](progress-dashboard.html) in a browser for the visual dashboard — overall %, per-topic bars, streak, and a searchable problem list.
 
 ## 🔥 Streak
@@ -118,6 +124,12 @@ git add .
 git commit -m "Solve 017: <problem name>"
 git push
 ```
+
+## 🤝 Contribute a solution
+
+Problems `017`–`108` ship as practice stubs — **solve one and send a pull request** (see [CONTRIBUTING.md](CONTRIBUTING.md)). The tracker verifies your solution compiles and regenerates the progress report, so every merged solution lights up the live dashboard.
+
+If this bank helps your placement prep, a star ⭐ helps other students find it — thank you!
 
 ## Author
 
